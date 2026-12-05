@@ -1,5 +1,5 @@
-# using current LTS version, released April 2023
-FROM node:20-slim
+# same major version as production (CentOS Stream 10, dnf nodejs/npm: Node.js 22, npm 10)
+FROM node:22-slim
 
 # like to have some utilities for working
 RUN apt-get update && apt-get install -y htop net-tools vim

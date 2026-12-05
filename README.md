@@ -10,7 +10,7 @@ Or simple try: <a href="https://api.zitat-service.de/v1/quote_html?language=en&s
 
 ## Docker Containers
 
-There is a Docker based test and development environment prepared. [Docker](https://www.docker.com/), [git](https://git-scm.com/), [node](https://nodejs.org/) >= v20 and [npm](https://www.npmjs.com/) must be installed (under Microsoft Windows in WSL2). To create your own test and development environment run:
+There is a Docker based test and development environment prepared. [Docker](https://www.docker.com/), [git](https://git-scm.com/), [node](https://nodejs.org/) >= v22 and [npm](https://www.npmjs.com/) must be installed (under Microsoft Windows in WSL2). To create your own test and development environment run:
 
 ```
 git clone https://github.com/muhme/quote_api
@@ -44,6 +44,25 @@ quote_api-mariadb            0.0.0.0:3002->3306/tcp       quote_api_mariadb
   - there you have OpenAPI spec and the API explorer
 
 This was last tested on macOS 15 (Sequoia), Ubuntu 22.04 LTS (Jammy Jellyfish) and Windows 11 with WSL2 and Ubuntu 22.04 LTS.
+
+## Dependencies (npm)
+
+The `quote_api_nodeapp` container uses the same Node.js major version as production (Node.js 22 with npm 10, installed on CentOS Stream 10 with `dnf install -y nodejs npm`). npm 10 cannot use every lock file written by npm 11, so run all commands that change `package-lock.json` inside the container:
+
+```sh
+docker compose exec nodeapp npm install <package>@<version>
+docker compose exec nodeapp npm update
+docker compose exec nodeapp npm audit fix
+```
+
+On the host, only run `npm ci` (e.g. for the editor and `wait-on` used by `scripts/test.sh`); the host's npm version does not matter then. As the container has its own Linux `node_modules` in an anonymous volume, rebuild it after `package-lock.json` changes:
+
+```sh
+docker compose build nodeapp
+docker compose up -d --force-recreate --renew-anon-volumes nodeapp
+```
+
+The `@typescript-eslint/*` overrides in `package.json` (8.72.2) are needed as long as npm 10 is used, as newer versions add an optional `@typescript/native` peer that npm 10 cannot resolve from the lock file.
 
 ## Logging
 

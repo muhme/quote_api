@@ -10,6 +10,12 @@ Install the following extensions:
  - [eslint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
  - [prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 
+## Dependencies
+
+Run commands that change `package-lock.json` (`npm install <pkg>`, `npm update`,
+`npm audit fix`) inside the `nodeapp` container (Node.js 22 / npm 10 like
+production), see [README.md](README.md#dependencies-npm).
+
 ## Development workflow
 
 ### Visual Studio Code
