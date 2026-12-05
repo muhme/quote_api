@@ -10,4 +10,4 @@ echo "*** quote_api_nodeapp:npm run test"
 #   if this runs before the node server is running it destroys the base,
 #   node will fail and the container stops and is no more restartable.
 node_modules/wait-on/bin/wait-on -l -t "60s" "http://localhost:3000"
-docker exec -it quote_api_nodeapp /usr/local/bin/npm run test
+docker exec quote_api_nodeapp /usr/local/bin/npm run test
