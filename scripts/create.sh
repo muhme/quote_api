@@ -23,4 +23,5 @@ if [ $# -eq 1 ] && [ "$1" = "build" ]; then
 fi
 
 echo "*** Docker compose up"
-docker compose up -d
+# -V to recreate the anonymous node_modules volume from the (new) image
+docker compose up -d -V

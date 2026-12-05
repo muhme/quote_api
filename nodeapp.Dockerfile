@@ -18,6 +18,13 @@ WORKDIR /home/node/app
 ENV HOST=0.0.0.0 PORT=3000 NODE_ENV=development
 EXPOSE ${PORT}
 
+# Install node_modules inside the container for its own platform (linux),
+#   as e.g. TypeScript 7 ships platform-specific native binaries and the
+#   host's (e.g. macOS) node_modules cannot be used. docker-compose.yml
+#   keeps this directory in an anonymous volume, hidden from the bind mount.
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci
+
 # CMD [ "node", "--trace-warnings", "." ]
 CMD [ "node", "." ]
 

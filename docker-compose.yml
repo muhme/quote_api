@@ -35,6 +35,8 @@ services:
       dockerfile: nodeapp.Dockerfile  # Node.js LoopBack4 app
     volumes:
       - .:/home/node/app
+      # container's own node_modules, installed in nodeapp.Dockerfile for linux
+      - /home/node/app/node_modules
     ports:
       - "3000:3000"
     restart: unless-stopped
