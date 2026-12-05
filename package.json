@@ -77,8 +77,14 @@
   "overrides": {
     "ajv": "8.18.0",
     "diff": "8.0.3",
-    "minimatch": "10.2.4",
+    "minimatch": "11.0.10",
     "undici": "^7.22.0",
-    "serialize-javascript": "^7.0.4"
+    "serialize-javascript": "^7.0.4",
+    "glob": "14.0.7",
+    "hyperid": {
+      "uuid": "11.1.1"
+    },
+    "@typescript-eslint/eslint-plugin": "8.72.2",
+    "@typescript-eslint/parser": "8.72.2"
   }
 }
